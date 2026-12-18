@@ -3,41 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eunoia Prime: Privacy Policy</title>
+<title>Eunoia Prime &amp; Eunoia Social: Privacy Policy</title>
 <style>
-  body{background:#000;color:#e6f6ff;font-family:system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1rem;line-height:1.6}
+  body{background:#000;color:#e6f6ff;font-family:system-ui,-apple-system,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1.25rem;line-height:1.65}
   h1,h2{color:#4fc3f7} a{color:#4fc3f7}
+  footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid #1e3a4c;font-size:.9rem;opacity:.85}
 </style>
 </head>
 <body>
-<h1>Eunoia Prime: Privacy Policy</h1>
-<p><em>Last updated: 11 November 2026</em></p>
-<p>Eunoia Prime is a private, single-user application run by its owner on the owner's own computers. It is not a public service.</p>
+<h1>Eunoia Prime &amp; Eunoia Social: Privacy Policy</h1>
+<p><em>Last updated: 18 December 2026</em></p>
+<p>Eunoia Prime and Eunoia Social are private, single-user applications run by their owner on the owner's own computers. They are not offered as a public service.</p>
 
 <h2>What data is accessed</h2>
-<p>With the owner's explicit consent (Google OAuth), the app accesses only the owner's own Google account data through:</p>
+<p>With the owner's explicit OAuth consent, the applications access only the owner's own account data through:</p>
 <ul>
-  <li><strong>Google Calendar API</strong>: to read and create calendar events.</li>
-  <li><strong>Google Drive API</strong>: to store and sync appointment documents in a folder in the owner's Drive.</li>
+  <li><strong>Google Calendar API:</strong> to read and create calendar events.</li>
+  <li><strong>Google Drive API:</strong> to store and sync appointment documents in a folder in the owner's Drive.</li>
+  <li><strong>TikTok Login Kit &amp; Content Posting API (<code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>):</strong> to verify the owner's TikTok profile identity (<code>open_id</code> and display name) and upload or publish original video content initiated directly by the owner.</li>
 </ul>
 
 <h2>How data is used and stored</h2>
-<p>Data is used only to provide those functions to the owner. It is stored only on the owner's own devices and in the owner's own Google account. OAuth tokens are kept in a private, permission-restricted file on the owner's computer.</p>
+<p>Data is used solely to perform the owner-requested actions above. OAuth tokens and configuration files are stored strictly on the owner's encrypted local computer with restricted file permissions (<code>0600</code>). No external database or cloud backend stores user credentials.</p>
 
 <h2>Sharing</h2>
-<p>Data is never sold, shared with, or transferred to any third party, and is not used for advertising or to train AI models.</p>
+<p>Data is never sold, rented, shared with, or transferred to any third party, and is not used for advertising, profiling, or training AI models.</p>
 
 <h2>Google API Services User Data Policy</h2>
-<p>The app's use of information received from Google APIs adheres to the
+<p>The application's use of information received from Google APIs adheres to the
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
-<h2>Deleting data / revoking access</h2>
-<p>The owner can revoke access at any time at
-<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<h2>Deleting data &amp; revoking access</h2>
+<ul>
+  <li><strong>Google:</strong> Revoke access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+  <li><strong>TikTok:</strong> Revoke access at any time in TikTok under <em>Settings &amp; privacy &rarr; Security &amp; permissions &rarr; Apps &amp; services permissions</em>, and delete local tokens from the owner's computer.</li>
+</ul>
 
 <h2>Contact</h2>
-<p>eunoiaprime@proton.me</p>
+<p><a href="mailto:eunoiaprime@proton.me">eunoiaprime@proton.me</a></p>
 
-<p><a href="index.html">&larr; Back</a></p>
+<footer>
+  <a href="index.html">&larr; Home</a> &middot;
+  <a href="terms.html">Terms of Service</a> &middot;
+  <a href="books.html">Books</a>
+</footer>
 </body>
 </html>

@@ -3,23 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eunoia Prime</title>
+<title>Eunoia Prime &amp; Eunoia Social</title>
 <style>
-  body{background:#000;color:#e6f6ff;font-family:system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1rem;line-height:1.6}
-  h1{color:#4fc3f7} a{color:#4fc3f7} footer{margin-top:3rem;font-size:.9rem;opacity:.8}
+  body{background:#000;color:#e6f6ff;font-family:system-ui,-apple-system,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1.25rem;line-height:1.65}
+  h1,h2{color:#4fc3f7}
+  a{color:#4fc3f7}
+  .card{border:1px solid #1e3a4c;border-radius:12px;padding:1.25rem 1.5rem;margin:1.25rem 0;background:#070d12}
+  .btn{display:inline-block;margin-top:.5rem;padding:.65rem 1.2rem;border-radius:8px;background:#4fc3f7;color:#000;font-weight:700;text-decoration:none}
+  .btn:hover{opacity:.9}
+  footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid #1e3a4c;font-size:.9rem;opacity:.85}
 </style>
 </head>
 <body>
 <h1>Eunoia Prime</h1>
-<p>Eunoia Prime is a private, single-user personal assistant that runs on its owner's own computers.
-It uses the Google Calendar and Google Drive APIs, only for the owner's own Google account, to:</p>
+<p>Eunoia Prime is a private, single-user personal assistant and creator publishing suite that runs on its owner's own computers.</p>
+
+<div class="card">
+  <h2>Published Books</h2>
+  <p>Explore our published paperback colouring books available on Amazon UK.</p>
+  <a class="btn" href="books.html">Browse Colouring Books &rarr;</a>
+</div>
+
+<h2>Connected Personal Services</h2>
+<p>Used exclusively for the owner's own accounts with explicit OAuth consent:</p>
 <ul>
-  <li>add appointments to the owner's Google Calendar, and</li>
-  <li>keep a backup folder of appointment documents in the owner's Google Drive.</li>
+  <li><strong>Google Calendar &amp; Google Drive APIs:</strong> add appointments to the owner's Google Calendar and keep a backup folder of appointment documents in the owner's Google Drive.</li>
+  <li><strong>Eunoia Social (TikTok Login Kit &amp; Content Posting API):</strong> authenticate the owner's TikTok creator account and upload/publish original creator videos (such as book promotional reels) with explicit privacy, caption, and interaction settings chosen by the owner.</li>
 </ul>
-<p>It is not offered to the public and no one else's data is accessed.</p>
+<p>It is not offered to the public and no third-party user data is collected or accessed.</p>
+
 <footer>
-  <a href="privacy.html">Privacy Policy</a> &middot; Contact: eunoiaprime@proton.me
+  <a href="books.html">Books</a> &middot;
+  <a href="privacy.html">Privacy Policy</a> &middot;
+  <a href="terms.html">Terms of Service</a> &middot;
+  Contact: <a href="mailto:eunoiaprime@proton.me">eunoiaprime@proton.me</a>
 </footer>
 </body>
 </html>
