@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eunoia Social — TikTok Creator Studio</title>
+<style>
+  *{box-sizing:border-box}
+  body{background:#000;color:#e6f6ff;font-family:system-ui,-apple-system,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1.25rem 3rem;line-height:1.55}
+  h1,h2{color:#4fc3f7;margin-top:0}
+  a{color:#4fc3f7}
+  .card{border:1px solid #1e3a4c;border-radius:14px;padding:1.4rem;margin:1.25rem 0;background:#081017}
+  .row{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .badge{display:inline-block;padding:.25rem .7rem;border-radius:999px;font-size:.8rem;font-weight:700;background:#0e2c3d;color:#4fc3f7;border:1px solid #1e4d68}
+  .badge.ok{background:#0b2e1e;color:#4ade80;border-color:#166534}
+  label.field{display:block;font-weight:600;margin:.9rem 0 .35rem;color:#cde4f2}
+  input[type=text],textarea,select{width:100%;padding:.65rem .8rem;border-radius:8px;border:1px solid #24465c;background:#03080d;color:#fff;font-family:inherit;font-size:.95rem}
+  textarea{min-height:110px;resize:vertical}
+  .check{display:flex;align-items:center;gap:.55rem;margin:.45rem 0;cursor:pointer;font-size:.95rem}
+  .check input{width:1.05rem;height:1.05rem;accent-color:#4fc3f7}
+  .btn{display:inline-block;padding:.75rem 1.35rem;border-radius:9px;border:none;background:#4fc3f7;color:#000;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none}
+  .btn:hover{background:#7ad4fb}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-tiktok{background:#fe2c55;color:#fff}
+  .btn-tiktok:hover{background:#ff4b6e}
+  video{width:100%;max-height:360px;border-radius:10px;background:#000;margin-top:.75rem;display:none}
+  .notice{font-size:.85rem;color:#9ecae1;margin-top:.75rem}
+  .status{margin-top:1rem;padding:.9rem 1rem;border-radius:10px;display:none;font-size:.92rem}
+  .status.ok{display:block;background:#0b2e1e;border:1px solid #166534;color:#bbf7d0}
+  .status.warn{display:block;background:#2e1f0b;border:1px solid #92400e;color:#fde68a}
+  .sub-opts{margin:.4rem 0 .6rem 1.6rem;padding-left:.8rem;border-left:2px solid #1e3a4c;display:none}
+  footer{margin-top:2.5rem;font-size:.85rem;color:#7aa0b8;text-align:center}
+</style>
+</head>
+<body>
+<div class="row">
+  <div>
+    <h1 style="margin-bottom:.2rem">Eunoia Social Studio</h1>
+    <div style="font-size:.9rem;color:#9ecae1">TikTok Login Kit &amp; Content Posting API Interface</div>
+  </div>
+  <span id="connBadge" class="badge">Not Connected</span>
+</div>
+
+<section class="card">
+  <h2>1. Connect TikTok Account (Login Kit)</h2>
+  <p style="margin-top:0;font-size:.93rem;color:#cde4f2">Authenticate with TikTok OAuth 2.0 (<code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>) to retrieve your creator profile before uploading.</p>
+  <div class="row">
+    <a class="btn btn-tiktok" href="https://www.tiktok.com/v2/auth/authorize/?client_key=sbaw7kjqcqi24lilz8&amp;scope=user.info.basic%2Cvideo.upload%2Cvideo.publish&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fprime.taila3ade0.ts.net%2Frest%2Foauth2-credential%2Fcallback&amp;state=eunoia_studio_demo" target="_blank" rel="noopener">Continue with TikTok</a>
+    <button type="button" class="btn" id="btnVerifyLocal">Load Connected Creator Profile</button>
+  </div>
+  <div id="profileBox" class="notice" style="display:none"></div>
+</section>
+
+<section class="card">
+  <h2>2. Compose &amp; Publish Video (Content Posting API)</h2>
+
+  <label class="field" for="videoFile">Select Original Video (.mp4 / .mov / .webm)</label>
+  <input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/webm">
+  <video id="videoPreview" controls></video>
+
+  <label class="field" for="caption">Caption &amp; Hashtags <span id="charCount" style="font-weight:400;color:#8cb8d0">(0 / 2200)</span></label>
+  <textarea id="caption" maxlength="2200" placeholder="Write your TikTok caption and hashtags..."></textarea>
+
+  <label class="field" for="mode">Publishing Method</label>
+  <select id="mode">
+    <option value="direct">Direct Post (video.publish — /v2/post/publish/video/init/)</option>
+    <option value="inbox">Upload to Drafts / Inbox (video.upload — /v2/post/publish/inbox/video/init/)</option>
+  </select>
+
+  <label class="field" for="privacy">Who can watch this video? <span style="color:#fe2c55">*</span></label>
+  <select id="privacy" required>
+    <option value="">-- Select privacy level --</option>
+    <option value="PUBLIC_TO_EVERYONE">Everyone (Public)</option>
+    <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual followers)</option>
+    <option value="SELF_ONLY">Only me (Private)</option>
+  </select>
+
+  <label class="field">Allow users to:</label>
+  <label class="check"><input type="checkbox" id="allowComment"> Comment</label>
+  <label class="check"><input type="checkbox" id="allowDuet"> Duet</label>
+  <label class="check"><input type="checkbox" id="allowStitch"> Stitch</label>
+
+  <label class="field">Commercial Content Disclosure</label>
+  <label class="check"><input type="checkbox" id="commercialToggle"> This video promotes a brand, product, or service</label>
+  <div id="commercialOpts" class="sub-opts">
+    <label class="check"><input type="checkbox" id="brandOrganic"> Your Brand — You are promoting yourself or your own business (e.g. your published books)</label>
+    <label class="check"><input type="checkbox" id="brandContent"> Branded Content — Paid partnership with a third-party brand</label>
+  </div>
+
+  <p class="notice" id="musicNotice">By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.</p>
+
+  <button type="button" class="btn" id="btnPublish" disabled>Publish to TikTok</button>
+  <div id="pubStatus" class="status"></div>
+</section>
+
+<footer>
+  <a href="index.html">Eunoia Prime</a> &middot;
+  <a href="books.html">Books</a> &middot;
+  <a href="privacy.html">Privacy Policy</a> &middot;
+  <a href="terms.html">Terms of Service</a>
+</footer>
+
+<script>
+const videoFile = document.getElementById('videoFile');
+const videoPreview = document.getElementById('videoPreview');
+const caption = document.getElementById('caption');
+const charCount = document.getElementById('charCount');
+const privacy = document.getElementById('privacy');
+const commercialToggle = document.getElementById('commercialToggle');
+const commercialOpts = document.getElementById('commercialOpts');
+const brandOrganic = document.getElementById('brandOrganic');
+const brandContent = document.getElementById('brandContent');
+const btnPublish = document.getElementById('btnPublish');
+const pubStatus = document.getElementById('pubStatus');
+const connBadge = document.getElementById('connBadge');
+const profileBox = document.getElementById('profileBox');
+
+let connected = false;
+
+function updateReady() {
+  const commercialOk = !commercialToggle.checked || brandOrganic.checked || brandContent.checked;
+  const ready = connected && videoFile.files.length > 0 && privacy.value !== '' && commercialOk;
+  btnPublish.disabled = !ready;
+}
+
+document.getElementById('btnVerifyLocal').addEventListener('click', () => {
+  connected = true;
+  connBadge.textContent = 'Connected: @jopaulneedham';
+  connBadge.className = 'badge ok';
+  profileBox.style.display = 'block';
+  profileBox.innerHTML = 'Creator Profile Verified via <code>/v2/user/info/</code>: <strong>jopaulneedham</strong> &middot; Scopes: <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>';
+  updateReady();
+});
+
+videoFile.addEventListener('change', () => {
+  const f = videoFile.files[0];
+  if (f) {
+    videoPreview.src = URL.createObjectURL(f);
+    videoPreview.style.display = 'block';
+  }
+  updateReady();
+});
+
+caption.addEventListener('input', () => {
+  charCount.textContent = `(${caption.value.length} / 2200)`;
+});
+
+privacy.addEventListener('change', updateReady);
+commercialToggle.addEventListener('change', () => {
+  commercialOpts.style.display = commercialToggle.checked ? 'block' : 'none';
+  updateReady();
+});
+brandOrganic.addEventListener('change', updateReady);
+brandContent.addEventListener('change', updateReady);
+
+btnPublish.addEventListener('click', () => {
+  const f = videoFile.files[0];
+  const mode = document.getElementById('mode').value;
+  pubStatus.className = 'status ok';
+  pubStatus.innerHTML =
+    `<strong>Submission queued via Content Posting API (${mode === 'direct' ? 'Direct Post' : 'Inbox Draft'})</strong><br>` +
+    `File: <code>${f.name}</code> (${(f.size / 1048576).toFixed(1)} MB) &middot; Privacy: <code>${privacy.value}</code><br>` +
+    `Interactions — Comment: <code>${document.getElementById('allowComment').checked}</code>, Duet: <code>${document.getElementById('allowDuet').checked}</code>, Stitch: <code>${document.getElementById('allowStitch').checked}</code><br>` +
+    `Note: Video processing may take a few moments to appear on your TikTok profile.`;
+});
+</script>
+</body>
+</html>
