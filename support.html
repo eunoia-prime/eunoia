@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support A1PHA Projects — Eunoia Prime</title>
+<style>
+  *{box-sizing:border-box}
+  body{background:#000;color:#e6f6ff;font-family:system-ui,-apple-system,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.25rem 3.5rem;line-height:1.6}
+  h1{color:#4fc3f7;margin:.2rem 0 .5rem}
+  h2{color:#d4af37;font-size:1.15rem;margin:0 0 .5rem}
+  a{color:#4fc3f7}
+  .lead{color:#b7d8eb;margin-top:0}
+  .card{border:1px solid #1e3a4c;border-radius:14px;padding:1.25rem 1.4rem;margin:1.15rem 0;background:#070d12}
+  .wallet{border:1px solid #1a3344;border-radius:12px;padding:1rem 1.15rem;margin:.85rem 0;background:#04090e}
+  .w-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem}
+  .w-name{font-weight:700;color:#fff;font-size:1rem}
+  .w-net{font-size:.76rem;font-weight:700;letter-spacing:.03em;padding:.18rem .58rem;border-radius:999px;background:#0e2536;color:#7ad4fb;border:1px solid #1e4b66}
+  .w-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+  code.addr{flex:1 1 18rem;display:block;padding:.55rem .75rem;border-radius:8px;background:#02060a;border:1px solid #163042;color:#f2d472;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;word-break:break-all;user-select:all}
+  button.copy{padding:.55rem .95rem;border-radius:8px;border:1px solid #4fc3f7;background:#0c2332;color:#4fc3f7;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap}
+  button.copy:hover{background:#4fc3f7;color:#000}
+  button.copy.ok{background:#14532d;border-color:#4ade80;color:#dcfce7}
+  .note{font-size:.85rem;color:#93b8cc;margin:.6rem 0 0}
+  .btn-row{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.75rem}
+  .btn{display:inline-block;padding:.6rem 1.05rem;border-radius:8px;background:#4fc3f7;color:#000;font-weight:700;text-decoration:none;font-size:.92rem}
+  .btn.ghost{background:transparent;color:#4fc3f7;border:1px solid #4fc3f7}
+  footer{margin-top:2.75rem;padding-top:1.2rem;border-top:1px solid #1e3a4c;font-size:.88rem;opacity:.88}
+</style>
+</head>
+<body>
+<h1>Support A1PHA Projects</h1>
+<p class="lead">Direct community support helps fund free narrated folklore on <strong>A1PHA Audio (@A1PHAAudioUK)</strong>, 64-bit psychoacoustic soundscapes &amp; open-source research on <strong>A1PHA Soundscapes (@A1PHASoundscapesUK)</strong>, and our independent local production studio.</p>
+
+<div class="card">
+  <h2>Direct Cryptocurrency Support (Public Project Receive Addresses)</h2>
+  <p class="note" style="margin-top:0;margin-bottom:.9rem">Please double-check the network before sending. All addresses below are official A1PHA Limited / Eunoia Prime public project receive addresses.</p>
+
+  <div class="wallet">
+    <div class="w-head"><span class="w-name">Bitcoin (BTC)</span><span class="w-net">Bitcoin Native SegWit</span></div>
+    <div class="w-row">
+      <code class="addr" id="addr-btc">bc1qlkyyhdyyg5yxshzaa72s7phl7x22rfqtrhea87</code>
+      <button class="copy" type="button" data-target="addr-btc">Copy</button>
+    </div>
+  </div>
+
+  <div class="wallet">
+    <div class="w-head"><span class="w-name">Ethereum (ETH) / EVM Stablecoins</span><span class="w-net">ETH · USDC · USDT · Base · Arbitrum · Polygon · BSC</span></div>
+    <div class="w-row">
+      <code class="addr" id="addr-eth">0xb065eaccEb893136609A049aa500dc6588cc16Cc</code>
+      <button class="copy" type="button" data-target="addr-eth">Copy</button>
+    </div>
+  </div>
+
+  <div class="wallet">
+    <div class="w-head"><span class="w-name">Solana (SOL)</span><span class="w-net">Solana · SPL USDC</span></div>
+    <div class="w-row">
+      <code class="addr" id="addr-sol">5EDh8ma5AN9cZUUX48U7tqbnSo8MCTAuhFe2cbJf1GXu</code>
+      <button class="copy" type="button" data-target="addr-sol">Copy</button>
+    </div>
+  </div>
+
+  <div class="wallet">
+    <div class="w-head"><span class="w-name">Litecoin (LTC)</span><span class="w-net">Litecoin Native SegWit</span></div>
+    <div class="w-row">
+      <code class="addr" id="addr-ltc">ltc1qsm68ffl48uz7v962arhpjrga8teu4arn8myvvg</code>
+      <button class="copy" type="button" data-target="addr-ltc">Copy</button>
+    </div>
+  </div>
+
+  <div class="wallet">
+    <div class="w-head"><span class="w-name">TRON (TRX / USDT)</span><span class="w-net">TRC-20 Network</span></div>
+    <div class="w-row">
+      <code class="addr" id="addr-trx">TSBy7fvJ7oc3pKs2uPCWCSpKNJPqD9eaMK</code>
+      <button class="copy" type="button" data-target="addr-trx">Copy</button>
+    </div>
+  </div>
+
+  <div class="wallet">
+    <div class="w-head"><span class="w-name">Dogecoin (DOGE)</span><span class="w-net">Dogecoin Mainnet</span></div>
+    <div class="w-row">
+      <code class="addr" id="addr-doge">DAfWnsnGZfSGzbYWcMuYoicsMAHFNupXjd</code>
+      <button class="copy" type="button" data-target="addr-doge">Copy</button>
+    </div>
+  </div>
+
+  <div class="wallet">
+    <div class="w-head"><span class="w-name">XRP (XRP Ledger)</span><span class="w-net">Self-Custody · No Destination Tag</span></div>
+    <div class="w-row">
+      <code class="addr" id="addr-xrp">rMBCnHmX3KwsxMAVPCJ88kfKX4Brz6JhaH</code>
+      <button class="copy" type="button" data-target="addr-xrp">Copy</button>
+    </div>
+  </div>
+
+  <div class="wallet">
+    <div class="w-head"><span class="w-name">Bitcoin Cash (BCH)</span><span class="w-net">CashAddr</span></div>
+    <div class="w-row">
+      <code class="addr" id="addr-bch">qz3a8e5f6zm9ryshwr2yj8pdwt4zvwq8p5yq6f7nc8</code>
+      <button class="copy" type="button" data-target="addr-bch">Copy</button>
+    </div>
+  </div>
+
+  <p class="note">Voluntary tips and project contributions are non-refundable and do not represent investment advice, equity, or guaranteed deliverables. Thank you for supporting independent creative and psychoacoustic work.</p>
+</div>
+
+<div class="card">
+  <h2>Other Ways to Support Our Community</h2>
+  <p style="margin:.25rem 0 .6rem">Pick up one of our published paperback colouring books on Amazon UK, or subscribe and share episodes across our two YouTube channels:</p>
+  <div class="btn-row">
+    <a class="btn" href="books.html">Browse Colouring Books &rarr;</a>
+    <a class="btn ghost" href="https://www.youtube.com/@A1PHAAudioUK" target="_blank" rel="noopener">@A1PHAAudioUK</a>
+    <a class="btn ghost" href="https://www.youtube.com/@A1PHASoundscapesUK" target="_blank" rel="noopener">@A1PHASoundscapesUK</a>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html">Eunoia Prime</a> &middot;
+  <a href="books.html">Books</a> &middot;
+  <a href="https://www.youtube.com/@A1PHAAudioUK" target="_blank" rel="noopener">A1PHA Audio</a> &middot;
+  <a href="https://www.youtube.com/@A1PHASoundscapesUK" target="_blank" rel="noopener">A1PHA Soundscapes</a> &middot;
+  <a href="privacy.html">Privacy Policy</a> &middot;
+  <a href="terms.html">Terms of Service</a>
+</footer>
+
+<script>
+document.querySelectorAll('button.copy').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var el = document.getElementById(btn.getAttribute('data-target'));
+    if (!el) return;
+    var text = el.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = 'Copied!';
+        btn.classList.add('ok');
+        setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.textContent = 'Copied!';
+      btn.classList.add('ok');
+      setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800);
+    }
+  });
+});
+</script>
+</body>
+</html>
