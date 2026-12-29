@@ -39,6 +39,9 @@
   .modal-card .m-qr{background:#fff;padding:12px;border-radius:12px;width:240px;height:240px;margin:0 auto .9rem}
   .modal-card .m-qr img{width:100%;height:100%;display:block}
   .modal-card code{display:block;font-size:.78rem;color:#f2d472;word-break:break-all;margin-bottom:.9rem}
+  .wallet.preferred{border-color:#d4af37;background:#0a0e12}
+  .w-net.pref{background:#2b2208;color:#f2d472;border-color:#d4af37}
+  .sec-label{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#93b8cc;margin:1.25rem 0 .45rem}
   @media (max-width:560px){.wallet{flex-direction:column;align-items:flex-start}.qr-box{width:136px;height:136px}}
 </style>
 </head>
@@ -49,6 +52,43 @@
 <div class="card">
   <h2>Direct Cryptocurrency Support (Scan QR or Copy Address)</h2>
   <p class="note" style="margin-top:0;margin-bottom:.95rem">Tap any QR code to enlarge for scanning, or click <strong>Copy</strong>. Please double-check the network before sending. All addresses below are official A1PHA Limited / Eunoia Prime public project receive addresses.</p>
+
+  <div class="sec-label">Privacy Coins (Preferred)</div>
+
+  <div class="wallet preferred">
+    <div class="qr-box" data-title="Pirate Chain (ARRR)" data-net="Shielded Sapling · Preferred" data-addr="zs122dyggl4avzxlewfx08e0dv2rpyuvv60zcsnp83fqt3xudzv5c8xr78hh9874sfd04mgz3rh8sz" data-qr="qr/arrr.svg" title="Click to enlarge QR"><img src="qr/arrr.svg" alt="Pirate Chain ARRR QR code"></div>
+    <div class="w-body">
+      <div class="w-head"><span class="w-name">Pirate Chain (ARRR)</span><span class="w-net pref">&#9733; PREFERRED &middot; Shielded Sapling</span></div>
+      <div class="w-row">
+        <code class="addr" id="addr-arrr">zs122dyggl4avzxlewfx08e0dv2rpyuvv60zcsnp83fqt3xudzv5c8xr78hh9874sfd04mgz3rh8sz</code>
+        <button class="copy" type="button" data-target="addr-arrr">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wallet preferred">
+    <div class="qr-box" data-title="Wownero (WOW)" data-net="Wownero Mainnet · Preferred" data-addr="Wo3P9utWR7WjUE2d4LrmaW8so7eSohPwzQdFTX1qPF1SFAvAwkWpYGPFzMSqc522DcUt6tms3BD6rgaoaoNdTdeo1WLYqLvDr" data-qr="qr/wow.svg" title="Click to enlarge QR"><img src="qr/wow.svg" alt="Wownero WOW QR code"></div>
+    <div class="w-body">
+      <div class="w-head"><span class="w-name">Wownero (WOW)</span><span class="w-net pref">&#9733; PREFERRED &middot; Mainnet</span></div>
+      <div class="w-row">
+        <code class="addr" id="addr-wow">Wo3P9utWR7WjUE2d4LrmaW8so7eSohPwzQdFTX1qPF1SFAvAwkWpYGPFzMSqc522DcUt6tms3BD6rgaoaoNdTdeo1WLYqLvDr</code>
+        <button class="copy" type="button" data-target="addr-wow">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wallet preferred">
+    <div class="qr-box" data-title="Monero (XMR)" data-net="Monero Public Subaddress" data-addr="8B4NL3JeyfaReq361J3ehXDeE1QoRVGpNTDqH9R2boBB3ro5rtie7UCaTLyUnBTyusQRXtksijAb9XhGvhzWW8k5DtMM4ND" data-qr="qr/xmr.svg" title="Click to enlarge QR"><img src="qr/xmr.svg" alt="Monero XMR QR code"></div>
+    <div class="w-body">
+      <div class="w-head"><span class="w-name">Monero (XMR)</span><span class="w-net">Monero Mainnet &middot; Public Subaddress</span></div>
+      <div class="w-row">
+        <code class="addr" id="addr-xmr">8B4NL3JeyfaReq361J3ehXDeE1QoRVGpNTDqH9R2boBB3ro5rtie7UCaTLyUnBTyusQRXtksijAb9XhGvhzWW8k5DtMM4ND</code>
+        <button class="copy" type="button" data-target="addr-xmr">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Major Networks</div>
 
   <div class="wallet">
     <div class="qr-box" data-title="Bitcoin (BTC)" data-net="Bitcoin Native SegWit" data-addr="bc1qlkyyhdyyg5yxshzaa72s7phl7x22rfqtrhea87" data-qr="qr/btc.svg" title="Click to enlarge QR"><img src="qr/btc.svg" alt="Bitcoin BTC QR code"></div>
